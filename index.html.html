@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Family Finance Dashboard</title>
+    <link rel="stylesheet" href="project2.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-container">
+
+        <div class="logo">
+            <img src="vitlogo2.jpg" alt="Logo">
+        </div>
+
+        <div class="title">
+            <h1>Family Income Manager</h1>
+        </div>
+
+        <div class="profile-section">
+            <span class="profile-icon">👤</span>
+            <button onclick="signIn()">Sign In</button>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- MAIN LAYOUT -->
+<div class="content-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h3>Finance Menu</h3>
+        <ul>
+            <li onclick="showSection('dashboard')">🏠 Dashboard</li>
+            <li onclick="showSection('records')">📊 Previous Records</li>
+            <li onclick="showSection('loanSection')">💳 Loans</li>
+            <li onclick="showSection('futureExpense')">📅 Future Expense</li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="section active">
+
+            <div class="dashboard-container">
+
+                <!-- Income -->
+                <div class="dashboard-box">
+                    <h2>Add Income</h2>
+                    <input type="number" id="incomeInput" placeholder="Enter Income">
+                    <button onclick="addIncome()">Add Income</button>
+                    <p>Total Income: ₹ <span id="incomeTotal">0</span></p>
+                </div>
+
+                <!-- Expense -->
+                <div class="dashboard-box">
+                    <h2>Add Expense</h2>
+                    <input type="number" id="expenseInput" placeholder="Enter Expense">
+                    <button onclick="addExpense()">Add Expense</button>
+                    <p>Total Expense: ₹ <span id="expenseTotal">0</span></p>
+                </div>
+
+                <!-- Balance -->
+                <div class="dashboard-box">
+                    <h2>Balance</h2>
+                    <h3>₹ <span id="balance">0</span></h3>
+                </div>
+
+                <!-- Shopping -->
+                <div class="dashboard-box">
+                    <h2>Spend Your Balance</h2>
+                    <p id="message">Add income to unlock shopping</p>
+                    <div id="links" style="display:none;">
+                        <a href="https://www.amazon.in" target="_blank">🛒 Amazon</a><br><br>
+                        <a href="https://www.flipkart.com" target="_blank">🛍 Flipkart</a><br><br>
+                        <a href="https://www.swiggy.com" target="_blank">🍔 Swiggy</a><br><br>
+                        <a href="https://www.zomato.com" target="_blank">🍕 Zomato</a>
+                    </div>
+                </div>
+                <!-- EMI Calculator -->
+                <div class="dashboard-box">
+                    <h2>EMI Calculator</h2>
+                    <input type="number" id="emiLoan" placeholder="Loan Amount">
+                    <input type="number" id="emiInterest" placeholder="Interest %">
+                    <input type="number" id="emiMonths" placeholder="Months">
+                    <button onclick="calculateEMI()">Calculate EMI</button>
+                    <p>Monthly EMI: ₹ <span id="emiResult">0</span></p>
+                </div>
+
+                <!-- Savings Goal -->
+                <div class="dashboard-box">
+                    <h2>Savings Goal</h2>
+                    <input type="number" id="goalAmount" placeholder="Target Amount">
+                    <button onclick="setGoal()">Set Goal</button>
+                    <p>Progress: ₹ <span id="goalProgress">0</span></p>
+                    <div class="progress-bar">
+                        <div id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Financial Score -->
+                <div class="dashboard-box">
+                    <h2>Financial Health Score</h2>
+                    <h3 id="score">100</h3>
+                    <h3>Credit Score: <span id="creditScore">750</span></h3><br>
+                    <h4 id="scoreStatus">Excellent</h4>
+                </div>
+                <div class="dashboard-box">
+                    <h2>Category Expense</h2>
+
+                    <select id="expenseCategory">
+                        <option value="Food">Food</option>
+                        <option value="Rent">Rent</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                    </select>
+
+                    <input type="number" id="categoryAmount" placeholder="Enter Amount">
+                    <button onclick="addCategoryExpense()">Add</button>
+
+                    <p>Food: ₹ <span id="foodTotal">0</span></p>
+                    <p>Rent: ₹ <span id="rentTotal">0</span></p>
+                    <p>Travel: ₹ <span id="travelTotal">0</span></p>
+                    <p>Shopping: ₹ <span id="shoppingTotal">0</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECORDS -->
+        <div id="records" class="section">
+            <div class="dashboard-box">
+                <h2>Previous Records</h2>
+                <p>Total Income: ₹ <span id="recordIncome">0</span></p>
+                <p>Total Expense: ₹ <span id="recordExpense">0</span></p>
+                <p>Total Savings: ₹ <span id="recordSavings">0</span></p>
+            </div>
+        </div>
+
+        <!-- LOAN -->
+        <div id="loanSection" class="section">
+            <div class="dashboard-box">
+                <h2>Loan Management</h2>
+                <input type="number" id="loanAmount" placeholder="Loan Amount">
+                <button onclick="addLoan()">Add Loan</button>
+
+                <input type="number" id="loanPaid" placeholder="Amount Paid">
+                <button onclick="payLoan()">Pay Loan</button>
+
+                <p>Total Loan: ₹ <span id="totalLoan">0</span></p>
+                <p>Paid: ₹ <span id="paidLoanDisplay">0</span></p>
+                <p>Remaining: ₹ <span id="remainingLoan">0</span></p>
+            </div>
+        </div>
+
+        <!-- FUTURE EXPENSE -->
+        <div id="futureExpense" class="section">
+            <div class="dashboard-box">
+                <h2>Future Expense Calculator</h2>
+                <input type="number" id="futureAmount" placeholder="Monthly Expense">
+                <input type="number" id="futureMonths" placeholder="Number of Months">
+                <button onclick="calculateFutureExpense()">Calculate</button>
+                <p>Total Future Expense: ₹ <span id="futureTotal">0</span></p>
+            </div>
+        </div>
+        <br>
+        <br>
+        <div class="dashboard-box">
+            <h2>System Control</h2>
+            <button onclick="resetAllData()" style="background:#602520;">
+                🔄 Reset All Data
+        </button>
+</div>
+
+
+    </main>
+</div>
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <!-- About -->
+        <div class="footer-column">
+            <h3>Family Finance Dashboard</h3>
+            <p>
+                Smart Financial Planning & Budget Management System 
+                designed to help families track income, expenses, 
+                savings, and loans efficiently.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li onclick="showSection('dashboard')">Dashboard</li>
+                <li onclick="showSection('records')">Records</li>
+                <li onclick="showSection('loanSection')">Loans</li>
+                <li onclick="showSection('futureExpense')">Future Planning</li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <p>📍 VIT University</p>
+            <p>📧 support@familyfinance.com</p>
+            <p>📞 +91 1365 2106</p>
+
+            <div class="social-icons">
+                <span>🌐</span>
+                <span>📘</span>
+                <span>📸</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Line -->
+    <div class="footer-bottom">
+        © 2026 Family Finance Dashboard | Designed by Aravind
+    </div>
+
+</footer>
+
+
+<script src="project2.js"></script>
+</body>
+</html>
